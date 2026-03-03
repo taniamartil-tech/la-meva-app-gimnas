@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymPro Designer - Professional Edition</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome per a icones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estils personalitzats */
+        body {
+            background-color: #e2e8f0; /* Blau grisenc suau per evitar el blanc pur */
+            min-height: 100vh;
+        }
+        .custom-card {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        .gradient-header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        }
+        /* Amagar scrollbar en alguns elements si cal */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="py-10 px-4 md:px-8">
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <div class="inline-block p-3 rounded-2xl bg-indigo-600 text-white mb-4 shadow-lg">
+                <i class="fa-solid fa-dumbbell text-3xl"></i>
+            </div>
+            <h1 class="text-4xl font-black text-slate-800 tracking-tight">GYMPRO <span class="text-indigo-600">DESIGNER</span></h1>
+            <p class="text-slate-500 font-medium">El teu entrenador personal digital</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Columna Esquerra: Configuració (4/12) -->
+            <div class="lg:col-span-5 xl:col-span-4 space-y-6">
+                <section class="custom-card p-6 border border-slate-200">
+                    <h2 class="text-lg font-bold text-slate-800 mb-6 flex items-center">
+                        <i class="fa-solid fa-user-gear mr-3 text-indigo-500"></i>Perfil i Sessió
+                    </h2>
+                    
+                    <div class="space-y-5">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Alçada (m)</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-2.5 text-slate-400 text-sm">H</span>
+                                    <input type="number" id="height" step="0.01" value="1.75" class="w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Pes (kg)</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-2.5 text-slate-400 text-sm">W</span>
+                                    <input type="number" id="weight" value="80" class="w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Objectiu de l'entrenament</label>
+                            <select id="goal" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none appearance-none cursor-pointer">
+                                <option value="define">Definició i Resistència</option>
+                                <option value="mass">Augment de Massa Muscular</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Durada de la sessió (min)</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-clock absolute left-3 top-3 text-slate-400"></i>
+                                <input type="number" id="duration" value="90" class="w-full pl-10 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Grups musculars</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-tags absolute left-3 top-3 text-slate-400"></i>
+                                <input type="text" id="targetParts" placeholder="Ex: pit, biceps, cama" class="w-full pl-10 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </div>
+                            <p class="text-[10px] text-slate-400 mt-1 italic">Separats per comes per a un millor resultat.</p>
+                        </div>
+
+                        <button onclick="generateRoutine()" class="w-full gradient-header text-white font-bold py-4 rounded-xl shadow-lg shadow-indigo-200 hover:opacity-90 transition transform active:scale-95 flex items-center justify-center">
+                            <i class="fa-solid fa-bolt mr-2"></i> GENERAR RUTINA
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Historial -->
+                <section class="custom-card p-6 border border-slate-200">
+                    <h2 class="text-sm font-black text-slate-400 uppercase tracking-widest mb-4 flex justify-between items-center">
+                        Historial <i class="fa-solid fa-box-archive"></i>
+                    </h2>
+                    <div id="savedList" class="space-y-3 max-h-64 overflow-y-auto pr-1">
+                        <!-- Llista guardada -->
+                        <p class="text-xs text-slate-400 italic text-center py-4">Encara no has guardat cap rutina.</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Columna Dreta: Resultats (8/12) -->
+            <div class="lg:col-span-7 xl:col-span-8">
+                <div id="routineOutput" class="hidden space-y-6">
+                    <div class="custom-card overflow-hidden">
+                        <div class="gradient-header p-6 text-white flex justify-between items-center">
+                            <div>
+                                <h2 class="text-2xl font-black italic tracking-wider">LA TEVA RUTINA</h2>
+                                <div id="routineMeta" class="text-xs opacity-90 mt-1 font-bold uppercase tracking-widest"></div>
+                            </div>
+                            <button onclick="saveRoutine()" class="bg-white text-indigo-600 hover:bg-indigo-50 font-black px-5 py-2 rounded-full text-xs shadow-md transition">
+                                <i class="fa-solid fa-bookmark mr-2"></i> GUARDAR
+                            </button>
+                        </div>
+                        
+                        <div class="p-6 space-y-6">
+                            <!-- Bloc Escalfament -->
+                            <div class="flex items-start gap-4 p-4 bg-orange-50 border-l-4 border-orange-400 rounded-r-lg">
+                                <div class="bg-orange-400 text-white p-2 rounded-lg">
+                                    <i class="fa-solid fa-fire"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-orange-800 text-sm uppercase">Fase d'Escalfament</h4>
+                                    <p class="text-xs text-orange-700 mt-1">10 minuts de mobilitat articular i activació aeròbica suau.</p>
+                                </div>
+                            </div>
+
+                            <!-- Llista d'exercicis -->
+                            <div id="routineDetails" class="space-y-3">
+                                <!-- Generat per JS -->
+                            </div>
+
+                            <!-- Bloc Cardio -->
+                            <div class="flex items-start gap-4 p-4 bg-blue-50 border-l-4 border-blue-400 rounded-r-lg">
+                                <div class="bg-blue-400 text-white p-2 rounded-lg">
+                                    <i class="fa-solid fa-person-running"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-blue-800 text-sm uppercase">Cardio Final</h4>
+                                    <p class="text-xs text-blue-700 mt-1">15 minuts de cinta, el·líptica o bicicleta a intensitat moderada.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estat buit -->
+                <div id="emptyState" class="h-full min-h-[400px] flex flex-col items-center justify-center p-10 text-center bg-slate-100 rounded-3xl border-4 border-dashed border-slate-200 text-slate-400">
+                    <i class="fa-solid fa-dumbbell text-6xl mb-6 opacity-20"></i>
+                    <h3 class="text-xl font-bold">Llest per començar?</h3>
+                    <p class="max-w-xs mt-2 text-sm">Introdueix les teves dades a l'esquerra per dissenyar una sessió d'entrenament a mida.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts de lògica -->
+    <script>
+        const exercisesDB = {
+            "pit": ["Press de banca", "Obertures amb manuelles", "Press inclinat", "Contractora", "Cruce de politges"],
+            "esquena": ["Dominades", "Rem amb barra", "Jaló al pit", "Rem en politja baixa", "Hiperextensions"],
+            "cama": ["Sentadilles", "Premsa de cames", "Zancades", "Extensió de quàdriceps", "Curl femoral", "Puntetes"],
+            "biceps": ["Curl amb barra", "Curl Martell", "Curl concentrat", "Curl Scott", "Curl en politja"],
+            "triceps": ["Press francès", "Extensió en politja", "Fons en paral·leles", "Patada de triceps", "Copa"],
+            "espatlla": ["Press militar", "Elevacions laterals", "Face pulls", "Press Arnold", "Elevacions frontals"]
+        };
+
+        let currentRoutine = null;
+
+        function generateRoutine() {
+            const h = parseFloat(document.getElementById('height').value);
+            const w = parseFloat(document.getElementById('weight').value);
+            const goal = document.getElementById('goal').value;
+            const duration = parseInt(document.getElementById('duration').value);
+            const partsInput = document.getElementById('targetParts').value.toLowerCase();
+
+            // Filtrar grups vàlids
+            const selectedGroups = Object.keys(exercisesDB).filter(g => partsInput.includes(g));
+
+            if (selectedGroups.length === 0) {
+                alert("Especifica grups musculars vàlids: pit, esquena, cama, biceps, triceps o espatlla.");
+                return;
+            }
+
+            // Amagar estat buit i mostrar resultats
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('routineOutput').classList.remove('hidden');
+
+            // Càlcul de volum d'entrenament
+            const numExercises = Math.max(3, Math.floor(duration / 12)); // Estimació 12 min per exercici
+            const perGroup = Math.ceil(numExercises / selectedGroups.length);
+            
+            const reps = goal === 'define' ? "12-15" : "8-10";
+            const series = goal === 'define' ? "3" : "4";
+            const imc = (w / (h * h)).toFixed(1);
+
+            let exercises = [];
+            selectedGroups.forEach(g => {
+                const pool = [...exercisesDB[g]];
+                for(let i=0; i<perGroup; i++) {
+                    if(pool.length > 0) {
+                        const idx = Math.floor(Math.random() * pool.length);
+                        exercises.push({
+                            name: pool.splice(idx, 1)[0],
+                            meta: `${series} sèries x ${reps} repeticions`,
+                            group: g
+                        });
+                    }
+                }
+            });
+
+            currentRoutine = {
+                id: Date.now(),
+                date: new Date().toLocaleDateString(),
+                profile: `${h}m | ${w}kg | IMC: ${imc}`,
+                parts: selectedGroups.join(", "),
+                exercises: exercises.slice(0, numExercises)
+            };
+
+            renderRoutine();
+        }
+
+        function renderRoutine() {
+            const container = document.getElementById('routineDetails');
+            const meta = document.getElementById('routineMeta');
+            
+            meta.innerText = `${currentRoutine.parts} • ${currentRoutine.profile}`;
+            
+            container.innerHTML = currentRoutine.exercises.map((ex, i) => `
+                <div class="flex justify-between items-center p-4 bg-slate-50 border border-slate-100 rounded-xl hover:bg-white hover:shadow-md transition">
+                    <div class="flex items-center gap-4">
+                        <span class="w-8 h-8 flex items-center justify-center bg-indigo-600 text-white font-black rounded-full text-xs">${i+1}</span>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-sm">${ex.name}</h3>
+                            <span class="text-[10px] font-bold text-indigo-400 uppercase tracking-tighter">${ex.group}</span>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs font-black text-slate-700 bg-white px-3 py-1.5 border border-slate-200 rounded-lg shadow-sm">
+                            ${ex.meta}
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function saveRoutine() {
+            if (!currentRoutine) return;
+            let saved = JSON.parse(localStorage.getItem('gym_pro_final') || '[]');
+            saved.push(currentRoutine);
+            localStorage.setItem('gym_pro_final', JSON.stringify(saved));
+            renderSaved();
+        }
+
+        function renderSaved() {
+            const list = document.getElementById('savedList');
+            const saved = JSON.parse(localStorage.getItem('gym_pro_final') || '[]');
+            
+            if (saved.length === 0) {
+                list.innerHTML = '<p class="text-xs text-slate-400 italic text-center py-4">Cap rutina guardada.</p>';
+                return;
+            }
+
+            list.innerHTML = saved.reverse().map(r => `
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 flex justify-between items-center group hover:border-indigo-200 transition">
+                    <div class="cursor-pointer flex-1" onclick="loadRoutine(${r.id})">
+                        <p class="text-[10px] font-bold text-indigo-500 uppercase leading-none mb-1">${r.date}</p>
+                        <p class="text-xs font-black text-slate-700 truncate">${r.parts.toUpperCase()}</p>
+                    </div>
+                    <button onclick="deleteRoutine(${r.id})" class="text-slate-300 hover:text-red-500 transition px-2">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function loadRoutine(id) {
+            const saved = JSON.parse(localStorage.getItem('gym_pro_final') || '[]');
+            const r = saved.find(x => x.id === id);
+            if (r) {
+                currentRoutine = r;
+                document.getElementById('emptyState').classList.add('hidden');
+                document.getElementById('routineOutput').classList.remove('hidden');
+                renderRoutine();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function deleteRoutine(id) {
+            let saved = JSON.parse(localStorage.getItem('gym_pro_final') || '[]');
+            saved = saved.filter(x => x.id !== id);
+            localStorage.setItem('gym_pro_final', JSON.stringify(saved));
+            renderSaved();
+        }
+
+        // Inicialització
+        renderSaved();
+    </script>
+</body>
+</html>
